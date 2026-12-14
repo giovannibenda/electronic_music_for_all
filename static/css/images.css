@@ -1,0 +1,247 @@
+/* PHOTO CARDS DESKTOP */
+.photo_cards_container {
+    display: grid;
+    grid-template-columns: 33.33% 33.33% 33.33%;
+    padding: 50px;
+    gap: 5px;
+    background-color: rgb(254,254,254);
+    margin-bottom: 100px;
+}
+.photo_card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+}
+.photo_preview_image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    object-fit: cover;
+    filter: brightness(100%);
+    transition: 0.3s ease;
+    z-index: 0;
+}
+.photo_preview_image.active {
+    filter: brightness(50%);
+    transition: 0.3s ease;
+}
+.photo_preview_title {
+    position: absolute;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2em;
+    z-index: 1;
+    opacity: 0;
+    transition: 0.3s ease;
+    padding: 20px;
+}
+.photo_preview_title.active {
+    opacity: 1;
+    transition: 0.3s ease;
+}
+.photo_card_description {
+    display: none;
+}
+.photo_card_title.active {
+    font-size: 1.2em;
+    visibility: visible;
+}
+.photo_card_description.active {
+    font-size: 1em;
+    visibility: visible;
+}
+.imagePopUpContainer {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    animation-name: imageScaleOpen;
+    animation-duration: 0.3s;
+    z-index: 10;
+    display: none;
+    grid-template-columns: 0.5fr 5fr 0.5fr;
+}
+.imagePopUp {
+    display: grid;
+    margin-top: 1.5%;
+    margin-bottom: 1.5%;
+    grid-template-columns: 3fr 3fr;
+    background-color: rgb(0,0,0);
+    z-index: 3;
+    display: none;
+}
+@keyframes imageScaleOpen {
+    from {
+        scale: 0;
+    }
+    to {
+        scale: 1;
+    }
+}
+.imagePopUp img {
+    padding-top: 5%;
+    padding-bottom: 10%;
+    vertical-align: center;
+}
+.imagePopUp h3 {
+    color: white;
+    padding-top: 5%;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+.imagePopUp p {
+    color: ivory;
+    background-color: transparent;
+    padding-bottom: 10%;
+    padding-left: 3%;
+    padding-right: 3%;
+}
+#prevImage, #nextImage{
+    cursor: pointer;
+}
+#prevImage:hover, #nextImage:hover{
+    filter: brightness(70%);
+}
+.imageBox1 {
+    text-align: left;
+}
+.imageBox4 {
+    text-align: right;
+}
+.slideImageLeft {
+    position: fixed;
+    top: 45%;
+    left: 0px;
+    color: white;
+    font-size: 2.5em;
+}
+.slideImageRight {
+    position: fixed;
+    top: 45%;
+    right: 0px;
+    color: white;
+    font-size: 2.5em;
+}
+.closeImage {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    cursor: pointer;
+    font-size: 2.2em;
+    color: white;
+    z-index: 20;
+}
+.element_tr {
+    height: 50px;
+    width: 100%;
+    background-color: black;
+}
+/* IMAGES CARDS MOBILE */
+@media (min-width: 551px) {
+    .imagePopUp {
+        grid-template-columns: 50% 50%;
+        height: auto;
+    }
+    .imgSubContainer{
+        overflow: hidden;
+    }
+    .imgSubContainer img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+@media (max-width: 550px) {
+    .photo_cards_container {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 5px;
+        margin-bottom: 100px;
+    }
+    .photo_preview_image {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        object-fit: cover;
+        filter: brightness(100%);
+        transition: 0.3s ease;
+        z-index: 0;
+    }
+    .photo_preview_title {
+        font-size: 2em;
+    }
+    .photo_card_title.active {
+        font-size: 1.2em;
+    }
+    .photo_card_description.active {
+        font-size: 1em;
+    }
+    .imagePopUpContainer {
+        grid-template-columns: 1fr;
+    }
+    .imagePopUp {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        align-items: center;
+    }
+    .imagePopUp h3 {
+        padding-top: 0%;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+    .imagePopUp p {
+        padding-bottom: 5%;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+    .imagePopUp img {
+        position: relative;
+        min-width: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        padding-top: 10%;
+        padding-bottom: 0px;
+        margin-bottom: 0%;
+    }
+    .imageBox2 {
+        position: relative;
+    }
+    .slideImageLeft {
+        position: absolute;
+        color: white;
+        font-size: 2.5em;
+        z-index: 10;
+        bottom: 0;
+    }
+    .slideImageRight {
+        position: absolute;
+        color: white;
+        font-size: 2.5em;
+        z-index: 10;
+    }
+    .closeImage {
+        position: fixed;
+        top: 0px;
+        right: 0px;
+        cursor: pointer;
+        font-size: 2.2em;
+        color: white;
+        z-index: 20;
+    }
+    .element_tr {
+        height: auto;
+        width: 100%;
+        background-color: black;
+    }
+}

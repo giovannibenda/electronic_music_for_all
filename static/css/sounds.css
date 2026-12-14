@@ -1,0 +1,117 @@
+/* AUDIO CARDS DESKTOP */
+.audio_cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2fr 2fr 2fr;
+    background-color: rgb(254,254,254);
+    padding: 50px;
+    gap: 30px;
+    margin-bottom: 100px;
+}
+.card_info {
+    margin-left: 25%;
+    margin-bottom: 5%;
+}
+.audio_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    text-decoration: none;
+}
+.audio_card:hover {
+    cursor: pointer;
+}
+.audio_card:hover a:nth-child(2) {
+    text-decoration: underline;
+    color: rgb(199,81,31);
+    transition: 0.3s ease;
+}
+.audio_card a {
+    text-decoration: none;
+}
+.audio_card a:nth-child(1) {
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 0;
+}
+.audio_card a:nth-child(1)>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    filter: brightness(100%);
+    transition: 0.3s ease;
+    z-index: 1;
+}
+.audio_card a:nth-child(1) i {
+    position: absolute;
+    align-items: center;
+    width: 100%;
+    opacity: 0;
+    z-index: 20;
+    color: rgba(255,255,255,1);
+    transition: 0.3s ease;
+    font-size: 7em;
+}
+.audio_card:hover a:nth-child(1) img{
+    filter: brightness(50%);
+    transition: 0.3s ease;
+}
+.audio_card:hover a:nth-child(1) i{
+    opacity: 1;
+    transition: 0.3s ease;
+}
+.audio_card a:nth-child(2) {
+    font-weight: 550;
+    color: rgb(31,146,148);
+    text-align: left;
+    margin-top: 10px;
+}
+.audio_card a:nth-child(2):hover {
+    text-align: left;
+    text-decoration: underline;
+    color: rgb(199,81,31);
+}
+.audio_card a:nth-child(3) {
+    color: rgb(2,33,105);
+    font-size: 1em;
+}
+.bi-play-fill {
+    display: flex;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    aspect-ratio: 1/1;
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    font-size: 7em;
+    text-transform: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+}
+/* AUDIO CARDS MOBILE */
+@media (max-width: 550px) {
+    .articles_slider {
+        height: auto;
+        grid-template-columns: 1fr;
+        padding: 20px;
+        padding-top: 20px;
+        gap: 30px;
+        margin-bottom: 50px;
+    }
+    .audio_cards {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 30px;
+    }
+}

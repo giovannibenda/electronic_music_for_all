@@ -1,0 +1,17 @@
+[
+    {
+      "id": 0,
+      "image": "image/biografia.jpg",
+      "description": "Una breve descrizione del percorso intrapreso a livello didattico e professionale"
+    },
+    {
+      "id": 1,
+      "image": "image/cv.jpg",
+      "description": "La lista dettagliata dei compiti assunti nell'arco del tempo"
+    },
+    {
+      "id": 2,
+      "image": "image/contatti.jpg",
+      "description": "Una lista di riferimenti per mettersi in contatto"
+    }
+]

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/videos.css")}}">
+        <title>Giovanni Benda - Video</title>
+    </head>
+    <body>
+        <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script src="{{ url_for("static", filename="js/menu_mobile.js")}}"></script>
+        <div id="page_title" class="page_title">
+            <a href="{{ref}}" class="sub_menu">
+                <h1>{{title}}</h1>
+            </a>
+            <ul class="submenu_multimedia">
+                <li class="genres"><div id="genresIcon">Genere</div>
+                    <ul class ="menu2">
+                        <li><a id="videoAll" href="#" onclick="videoAll()">All</a></li>
+                        <li><a id="videoCommercial" href="#" onclick="videoCommercial()">Commercial</a></li>
+                        <li><a id="videoExperimental" href="#" onclick="videoExperimental()">Experimental</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <script>
+            const submenu_multimedia = document.querySelector(".submenu_multimedia");
+            const submenu_icon_multimedia = document.querySelector("#genresIcon");
+            const submenu_subcategory = document.querySelector(".menu2")
+            submenu_icon_multimedia.addEventListener("click", () => {
+                submenu_multimedia.classList.toggle("active");
+                submenu_subcategory.classList.toggle("active");
+            })
+        </script>
+        <div id="page_presentation" class="page_presentation">
+            {% include "submenu.html" %}
+            <div id="video_cards" class="video_cards"></div>
+        </div>
+        <script>
+            counterVideoAll = 1;
+            counterVideoCommercial = 0;
+            counterVideoExperimental = 0;
+            document.getElementById("videoAll").classList.add("selectorClicked");
+            document.getElementById("videoAll").addEventListener("click", () => {
+                if (counterVideoAll == 0) {
+                    if(document.getElementById("videoCommercial").classList.contains("selectorClicked")) {
+                        document.getElementById("videoCommercial").classList.remove("selectorClicked");
+                        counterVideoCommercial = 0;
+                    }
+                    if(document.getElementById("videoExperimental").classList.contains("selectorClicked")) {
+                        document.getElementById("videoExperimental").classList.remove("selectorClicked");
+                        counterVideoExperimental = 0;
+                    }
+                    document.getElementById("videoAll").classList.add("selectorClicked");
+                    counterVideoAll = 1;
+                } else if (counterVideoAll == 1) {
+                    document.getElementById("videoAll").classList.remove("selectorClicked");
+                    counterVideoAll = 0;
+                };
+            });
+            document.getElementById("videoCommercial").addEventListener("click", () => {
+                if (counterVideoCommercial == 0) {
+                    if(document.getElementById("videoAll").classList.contains("selectorClicked")) {
+                        document.getElementById("videoAll").classList.remove("selectorClicked");
+                        counterVideoAll = 0;
+                    }
+                    document.getElementById("videoCommercial").classList.add("selectorClicked");
+                    counterVideoCommercial = 1;
+                } else if (counterVideoCommercial == 1) {
+                    document.getElementById("videoCommercial").classList.remove("selectorClicked");
+                    counterVideoCommercial = 0;
+                };
+            });
+            document.getElementById("videoExperimental").addEventListener("click", () => {
+                if (counterVideoExperimental == 0) {
+                    if(document.getElementById("videoAll").classList.contains("selectorClicked")) {
+                        document.getElementById("videoAll").classList.remove("selectorClicked");
+                        counterVideoAll = 0;
+                    }
+                    document.getElementById("videoExperimental").classList.add("selectorClicked");
+                    counterVideoExperimental = 1;
+                } else if (counterVideoExperimental == 1) {
+                    document.getElementById("videoExperimental").classList.remove("selectorClicked");
+                    counterVideoExperimental = 0;
+                };
+            });
+        </script>
+         <script>
+            let trackList;
+            let trackIndex = 0;
+            let videoTitle = document.getElementById("video_title");
+            let videoDescription = document.getElementById("video_description");
+            let videoAuthor = document.getElementById("video_author");
+            function createCards() {
+                let video_card_link = document.createElement("a");
+                video_card_link.setAttribute("href", "video");
+                let video_card_title = document.createElement("a");
+                video_card_title.setAttribute("href", "video");
+                video_card_title.setAttribute("class", "video_card_title");
+                video_card_title.innerHTML = trackList[i].title;
+                let video_card_description = document.createElement("a");
+                video_card_description.setAttribute("href", "video");
+                video_card_description.setAttribute("class", "video_card_description");
+                video_card_description.innerHTML = trackList[i].description;
+                let video_card = document.createElement("div");
+                video_card.setAttribute("id", trackList[i].id);
+                video_card.setAttribute("class", "video_card");
+                video_card.setAttribute("onclick", "videoPlayer(this.id, firstUse, firstCount, firstVolume, firstSpeed, firstAutoplay, trackList[this.id].genre)");
+                document.getElementById("video_cards").appendChild(video_card);
+                video_card.appendChild(video_card_link);
+                video_card.appendChild(video_card_title);
+                video_card.appendChild(video_card_description);
+                let player_icon = document.createElement("i");
+                player_icon.setAttribute("class", "bi bi-play-btn");
+                let video_card_img = document.createElement("img");
+                video_card_img.setAttribute("src", `static/${trackList[i].image}`);
+                video_card_img.setAttribute("alt", trackList[i].title)
+                video_card_link.appendChild(video_card_img);
+                video_card_link.appendChild(player_icon);
+            };
+            function videoAll() {
+                document.getElementById("video_cards").innerHTML = "";
+                for(i = 0; i < trackList.length; i++) {
+                    createCards();
+                };
+            };
+            function videoCommercial() {
+                document.getElementById("video_cards").innerHTML = "";
+                for(i = 0; i < trackList.length; i++) {
+                    if(counterVideoCommercial == 0 && counterVideoExperimental == 0) {
+                        if (trackList[i].genre == "commercial") {
+                            createCards();
+                        }
+                    } else if (counterVideoCommercial == 0 && counterVideoExperimental == 1) {
+                        if (trackList[i].genre == "commercial" || trackList[i].genre == "experimental") {
+                            createCards();
+                        }
+                    } else if(counterVideoCommercial == 1 && counterVideoExperimental == 0) {
+                        createCards();
+                    } else if(counterVideoCommercial == 1 && counterVideoExperimental == 1) {
+                        if (trackList[i].genre == "experimental") {
+                            createCards();
+                        };
+                    };
+                };
+            };
+            function videoExperimental() {
+                document.getElementById("video_cards").innerHTML = "";
+                for(i = 0; i < trackList.length; i++) {
+                    if(counterVideoExperimental == 0 && counterVideoCommercial == 0) {
+                        if (trackList[i].genre == "experimental") {
+                            createCards();
+                        }
+                    } else if (counterVideoExperimental == 0 && counterVideoCommercial == 1) {
+                        if (trackList[i].genre == "experimental" || trackList[i].genre == "commercial") {
+                            createCards();
+                        }
+                    } else if(counterVideoExperimental == 1 && counterVideoCommercial == 0) {
+                        createCards();
+                    } else if(counterVideoExperimental == 1 && counterVideoCommercial == 1) {
+                        if (trackList[i].genre == "commercial") {
+                            createCards();
+                        };
+                    };
+                };
+            };
+        </script>
+        <script>
+            async function main() {
+                const response = await fetch("static/json/videosDB.json");
+                trackList = await response.json();
+                let trackPath = trackList[trackIndex].path;
+                for(i = 0; i < trackList.length; i++) {
+                    videoAll();
+                };
+            };
+            main();
+        </script>
+        <script>
+            let firstUse;
+            let firstCount
+            let firstVolume;
+            let firstSpeed;
+            let firstAutoplay;
+            if (localStorage.getItem("using") == undefined || localStorage.getItem("using") == null) {
+                firstUse = true;
+                firstCount = 0;
+                firstVolume = 50;
+                firstSpeed = 2;
+                firstAutoplay = true;
+            } else if (localStorage.getItem("using") == "false") {
+                firstUse = false;
+                firstCount = localStorage.getItem("count");
+                firstVolume = localStorage.getItem("volumeValue");
+                firstSpeed = localStorage.getItem("speedValue");
+                firstAutoplay = localStorage.getItem("autoplayValue");
+            };
+            function videoPlayer(id, value, count, volume, speed, autoplay, genre) {
+                localStorage.setItem("videoFile", id);
+                localStorage.setItem("using", value)
+                localStorage.setItem("count", count);
+                localStorage.setItem("volumeValue", volume);
+                localStorage.setItem("speedValue", speed);
+                localStorage.setItem("autoplayValue", autoplay);
+                localStorage.setItem("genre", genre);
+                window.location.href = "video";
+            };
+        </script>
+        {% include "footer.html" %}
+    </body>
+</html>

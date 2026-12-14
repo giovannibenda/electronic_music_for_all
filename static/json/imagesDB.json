@@ -1,0 +1,34 @@
+[
+    {
+      "id": 0,
+      "image": "image/musicazione_aurora.jpg",
+      "title": "Musicazione del film muto 'Aurora' di Murnau",
+      "author": "Giovanni Benda",
+      "description": "Evento del 26 Settembre 2015 presso il Museo Tornielli di Ameno, durante 'Corto e Fieno', festival del cinema rurale. Doppiaggio, voce fuori campo, sonorizzazione ambientale e colonna sonora con esecuzione in tempo reale tramite l'usilio della voce assistita da un Kaosspad Quad. Progetto posto all'interno del laboratorio di musica elettroacustica.",
+      "genre": "portfolio"
+    },
+    {
+      "id": 1,
+      "image": "image/musicazione_aurora_stage.jpg",
+      "title": "Musicazione del film muto 'Aurora' di Murnau",
+      "author": "Giovanni Benda",
+      "description": "Un'immagine estratta dall'evento",
+      "genre": "stage"
+    },
+    {
+      "id": 2,
+      "image": "image/laptop_orchestra.jpg",
+      "title": "Musica elettronica immersiva di generi diversificati",
+      "author": "Giovanni Benda",
+      "description": "Evento del 26 ottobre 2019 svolto nel foyer e in Sala Puccini presso il COnservatorio di Milano. Esecuzione del brano acusmatico Elettrofrenia in quadrifonia.",
+      "genre": "portfolio"
+    },
+    {
+      "id": 3,
+      "image": "image/laptop_orchestra_stage.jpg",
+      "title": "Musica elettronica immersiva di generi diversificati",
+      "author": "Giovanni Benda",
+      "description": "Immagine realizzata nel foyer di sala Puccini durante l'esecuzione di Alter ego per il live electronics.",
+      "genre": "stage"
+    }
+]

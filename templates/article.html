@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/articles.css")}}">
+    </head>
+    <body>
+        <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script>
+            const menu_icon = document.querySelector(".menu_icon");
+            const menu_icon_closed = document.querySelector(".menu");
+            menu_icon.addEventListener("click", () => {
+                menu_icon.classList.toggle("active");
+                menu_icon_closed.classList.toggle("active");
+            });
+        </script>
+        <div id="page_title" class="page_title">
+            <a href="/articles" class="sub_menu">
+                <h1>Ricerca</h1>
+            </a>
+        </div>
+        <div id="article" class="article"></div>
+        <div id ="articles_slider" class="articles_slider">
+            <div><i id="prevArticles" class="bi bi-chevron-left" onclick="prevArticles()"></i></div>
+            <div id="articles" class="text_articles"></div>
+            <div><i id="nextArticles" class="bi bi-chevron-right" onclick="nextArticles()"></i></div>
+        </div>
+        <script>
+            let trackList;
+            let article = localStorage.getItem("article_id");
+            let subject = localStorage.getItem("article_subject");
+            function createArticle () {
+                let article_container = document.createElement("div");
+                article_container.setAttribute("id", trackList[article].id);
+                article_container.setAttribute("class", "article_container");
+                let article_sub_container1 = document.createElement("div");
+                let article_sub_container2 = document.createElement("div");
+                let article_sub_container3 = document.createElement("div");
+                article_sub_container3.setAttribute("class", "article_adv");
+                let article_img = document.createElement("img");
+                article_img.setAttribute("class", "article_image_preview");
+                article_img.setAttribute("src", `static/${trackList[article].image}`);
+                article_img.setAttribute("alt", trackList[article].title)
+                let article_title = document.createElement("h1");
+                article_title.setAttribute("class", "article_title");
+                article_title.innerHTML = trackList[article].title;
+                let article_author = document.createElement("p");
+                article_author.setAttribute("class", "article_author");
+                article_author.innerHTML = "di " + trackList[article].author;
+                let article_description1 = document.createElement("p");
+                article_description1.setAttribute("class", "article_description");
+                article_description1.innerHTML = trackList[article].premises;
+                let article_description2 = document.createElement("p");
+                article_description2.setAttribute("class", "article_description");
+                article_description2.innerHTML = trackList[article].tests;
+                let article_description3 = document.createElement("p");
+                article_description3.setAttribute("class", "article_description");
+                article_description3.innerHTML = trackList[article].conclusions;
+                let article_links = document.createElement("ul");
+                article_links.setAttribute("class", "photo_submenu");
+                let article_link1 = document.createElement("li");
+                let article_link1_icon = document.createElement("i");
+                article_link1_icon.setAttribute("class", "bi bi-github")
+                article_link1_icon.innerHTML = " <br> Repository";
+                let article_link1_href = document.createElement("a");
+                article_link1_href.setAttribute("href", "https://github.com/giovannibenda?tab=repositories");
+                let article_link2 = document.createElement("li");
+                let article_link2_icon = document.createElement("i");
+                article_link2_icon.setAttribute("class", "bi bi-linkedin")
+                article_link2_icon.innerHTML = " <br> Linkedin";
+                let article_link2_href = document.createElement("a");
+                article_link2_href.setAttribute("href", "https://www.linkedin.com/in/giovannilodovicob/");
+                let article_link3 = document.createElement("li");
+                let article_link3_icon = document.createElement("i");
+                article_link3_icon.setAttribute("class", "bi bi-envelope-fill")
+                article_link3_icon.innerHTML = " <br> E-mail";
+                let article_link3_href = document.createElement("a");
+                article_link3_href.setAttribute("href", "mailto:giovannicartney@hotmail.com")
+                let article_adv1 = document.createElement("div");
+                let article_adv1_link = document.createElement("a");
+                article_adv1_link.setAttribute("href", trackList[article].adv1Link);
+                let article_adv1_url = document.createElement("img");
+                article_adv1_url.setAttribute("src", trackList[article].adv1Image);
+                let article_adv2 = document.createElement("div");
+                let article_adv2_link = document.createElement("a");
+                article_adv2_link.setAttribute("href", trackList[article].adv2Link);
+                let article_adv2_url = document.createElement("img");
+                article_adv2_url.setAttribute("src", trackList[article].adv2Image);
+                let article_adv3 = document.createElement("div");
+                let article_adv3_link = document.createElement("a");
+                article_adv3_link.setAttribute("href", trackList[article].adv3Link);
+                let article_adv3_url = document.createElement("img");
+                article_adv3_url.setAttribute("src", trackList[article].adv3Image);
+                let article_video;
+                let article_video_link
+                if(trackList[article].video2 != "") {
+                    article_video = document.createElement("div");
+                    //class embed-responsive embed-responsive-16by9 article_video
+                    article_video_link = document.createElement("iframe");
+                    //class embed-responsive-item
+                    article_video_link.setAttribute("width", "560");
+                    article_video_link.setAttribute("height", "315");
+                    article_video_link.setAttribute("src", trackList[article].video2);
+                    article_video_link.setAttribute("title", "YouTube video player");
+                    article_video_link.setAttribute("frameborder", "0");
+                    article_video_link.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;");
+                    article_video_link.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                    article_video_link.setAttribute("allowfullscreen", "");
+                }
+                let article_graphics = document.createElement("img");
+                article_graphics.setAttribute("class", "article_graphics");
+                article_graphics.setAttribute("src", `static/${trackList[article].graphics}`);
+                article_graphics.setAttribute("alt", trackList[article].graphics)
+                article_link1_href.appendChild(article_link1_icon);
+                article_link1.appendChild(article_link1_href);
+                article_link2_href.appendChild(article_link2_icon);
+                article_link2.appendChild(article_link2_href);
+                article_link3_href.appendChild(article_link3_icon);
+                article_link3.appendChild(article_link3_href);
+                article_links.appendChild(article_link1);
+                article_links.appendChild(article_link2);
+                article_links.appendChild(article_link3);
+                article_adv1_link.appendChild(article_adv1_url);
+                article_adv2_link.appendChild(article_adv2_url);
+                article_adv3_link.appendChild(article_adv3_url);
+                if(trackList[article].video2 != "") {
+                    article_video.appendChild(article_video_link);
+                }
+                article_container.appendChild(article_sub_container1);
+                article_container.appendChild(article_sub_container2);
+                article_container.appendChild(article_sub_container3);
+                article_sub_container1.appendChild(article_img);
+                article_sub_container1.appendChild(article_links);
+                article_sub_container2.appendChild(article_title);
+                article_sub_container2.appendChild(article_author);
+                article_sub_container2.appendChild(article_description1);
+                if(trackList[article].video2 != "") {
+                    article_sub_container2.appendChild(article_video);
+                }
+                article_sub_container2.appendChild(article_description2);
+                article_sub_container2.appendChild(article_graphics);
+                article_sub_container2.appendChild(article_description3);
+                article_sub_container3.appendChild(article_adv1_link);
+                article_sub_container3.appendChild(article_adv2_link);
+                article_sub_container3.appendChild(article_adv3_link);
+                document.getElementById("article").appendChild(article_container);
+            };
+            function createArticles() {
+                let i = 0;
+                let numberPreview = 0;
+                while(numberPreview < slider_counter) {
+                    if (i != article && trackList[i].subject == subject && i < trackList.length) {
+                        if (numberPreview == 0) {
+                            trackIndex = i;
+                        }
+                        let article_link = document.createElement("a");
+                        article_link.setAttribute("href", "article");
+                        let article_preview = document.createElement("div");
+                        article_preview.setAttribute("id", trackList[i].id);
+                        article_preview.setAttribute("class", "article_preview");
+                        article_preview.setAttribute("name", i);
+                        article_preview.setAttribute("onclick", "article_storage(this.id);");
+                        let article_title = document.createElement("a");
+                        article_title.setAttribute("href", "article");
+                        article_title.setAttribute("class", "article_preview_title");
+                        article_title.innerHTML = trackList[i].title;
+                        let article_description = document.createElement("a");
+                        article_description.setAttribute("href", "article");
+                        article_description.setAttribute("class", "article_preview_description");
+                        article_description.innerHTML = trackList[i].description;
+                        let article_img = document.createElement("img");
+                        article_img.setAttribute("src", `static/${trackList[i].image}`);
+                        article_img.setAttribute("alt", trackList[i].title)
+                        article_link.appendChild(article_img);
+                        article_preview.appendChild(article_link);
+                        article_preview.appendChild(article_title);
+                        article_preview.appendChild(article_description);
+                        document.getElementById("articles").appendChild(article_preview);
+                        numberPreview++;
+                    } else if (i == trackList.length) {
+                        numberPreview = 4;
+                    };
+                    i++;
+                };
+            };
+        </script>
+        <script>
+            let slider_counter = 4;
+            let trackIndex = 0;
+            let prevMatch = 0;
+            let nextMatch = 0;
+            let slideIndex = 0;
+            let slideIndex2 = 0;
+            let offsetList1 = 0;
+            let offsetList2 = 0;
+            function prevArticles () {
+                let articlesNumber = 0;
+                for (i = 0; i < trackIndex; i++) {
+                    if (i != article && trackList[i].subject == subject) {
+                        articlesNumber++;
+                    };
+                };
+                if (articlesNumber > 0) {
+                    articlesNumber = 0;
+                    if (trackIndex > 0) {
+                        trackIndex--;
+                    };
+                    if (trackIndex == article && trackIndex > 0) {
+                        trackIndex--;
+                    };
+                    if (trackList[trackIndex].subject != subject && trackIndex > 0) {
+                        while(trackList[trackIndex].subject != subject) {
+                            if (trackIndex > 0) {
+                                trackIndex--;
+                            } else {
+                                break;
+                            };
+                        };
+                        if (trackIndex == article && trackIndex > 0) {
+                            trackIndex--;
+                            while(trackList[trackIndex].subject != subject) {
+                                if (trackIndex > 0) {
+                                    trackIndex--;
+                                } else {
+                                    break;
+                                };
+                            };
+                        };
+                    };
+                    offsetList1 = 4;
+                    offsetList2 = 3;
+                    for (i = trackList.length - 4; i < trackList.length; i++) {
+                        if (i == article || trackList[i].subject != subject) {
+                            offsetList1 = 5;
+                            offsetList2 = 4;
+                        };
+                    };
+                    if (trackIndex >= 0 && trackIndex < trackList.length - offsetList2) {
+                        let cards = document.getElementsByClassName("article_preview");
+                        for (i = 0; i < 4; i++) {
+                            if (trackIndex+i == article) {
+                                trackIndex++;
+                                slideIndex++;
+                                while(trackList[trackIndex+i].subject != subject) {
+                                    if (trackIndex+i < trackList.length-1) {
+                                        trackIndex++;
+                                        slideIndex++;
+                                    } else {
+                                        break;
+                                    };
+                                };
+                                if (trackList[trackIndex+i].subject == subject) {
+                                    cards[i].setAttribute("id", trackIndex+i);
+                                    cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                    cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                    cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                    cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                    cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                                };
+                            } else if (trackIndex+i != article && trackList[trackIndex+i].subject != subject && trackIndex+i < trackList.length-1) {
+                                while(trackList[trackIndex+i].subject != subject) {
+                                    if (trackIndex+i < trackList.length-1) {
+                                        trackIndex++;
+                                        slideIndex++;
+                                    } else {
+                                        break;
+                                    };
+                                };
+                                if(trackIndex+i == article && trackIndex+i < trackList.length-1) {
+                                    trackIndex++;
+                                    slideIndex++;
+                                    while(trackList[trackIndex+i].subject != subject) {
+                                        if (trackIndex+i < trackList.length-1) {
+                                            trackIndex++;
+                                            slideIndex++;
+                                        } else {
+                                            break;
+                                        };
+                                    };
+                                };
+                                if (trackIndex+i != article && trackList[trackIndex+i].subject == subject && trackIndex+i < trackList.length) {
+                                    cards[i].setAttribute("id", trackIndex+i);
+                                    cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                    cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                    cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                    cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                    cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                                };
+                            } else if (trackIndex+i != article && trackList[trackIndex+i].subject == subject && trackIndex+i < trackList.length) {
+                                cards[i].setAttribute("id", trackIndex+i);
+                                cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                            };
+                            if (trackIndex+i == trackList.length-1 && trackList[trackIndex+i].subject != subject) {
+                                break;
+                            };
+                        };
+                        if (slideIndex > 0) {
+                            trackIndex = trackIndex-slideIndex;
+                            slideIndex = 0;
+                        };
+                    };
+                };
+            };
+            function nextArticles () {
+                let articlesNumber = 0;
+                for (i = trackIndex; i < trackList.length; i++) {
+                    if (i != article && trackList[i].subject == subject) {
+                        articlesNumber++;
+                    };
+                };
+                if (articlesNumber > 4) {
+                    offsetList1 = 4;
+                    offsetList2 = 3;
+                    for (i = trackList.length - 4; i < trackList.length; i++) {
+                        if (i == article || trackList[i].subject != subject) {
+                            offsetList1 = 5;
+                            offsetList2 = 4;
+                        };
+                    };
+                    if (trackIndex < trackList.length - offsetList1) {
+                        trackIndex++;
+                    };
+                    if(trackIndex == article && trackIndex < trackList.length-1) {
+                        trackIndex++;
+                    };
+                    if (trackList[trackIndex].subject != subject && trackIndex < trackList.length-1) {
+                        while(trackList[trackIndex].subject != subject) {
+                            if (trackIndex < trackList.length-1) {
+                                trackIndex++;
+                            } else {
+                                break;
+                            };
+                        };
+                        if(trackIndex == article && trackIndex < trackList.length-1) {
+                            trackIndex++;
+                            while(trackList[trackIndex].subject != subject) {
+                                if (trackIndex < trackList.length-1) {
+                                    trackIndex++;
+                                } else {
+                                    break;
+                                };
+                            };
+                        };
+                    };
+                    if (trackIndex > 0 && trackIndex < trackList.length - offsetList2) {
+                        let cards = document.getElementsByClassName("article_preview");
+                        for (i = 0; i < 4; i++) {
+                            if (trackIndex+i == article) {
+                                trackIndex++;
+                                slideIndex++;
+                                while(trackList[trackIndex+i].subject != subject) {
+                                    if (trackIndex+i < trackList.length-1) {
+                                        trackIndex++;
+                                        slideIndex++;
+                                    } else {
+                                        break;
+                                    };
+                                };
+                                if (trackList[trackIndex+i].subject == subject) {
+                                    cards[i].setAttribute("id", trackIndex+i);
+                                    cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                    cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                    cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                    cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                    cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                                };
+                            } else if (trackIndex+i != article && trackList[trackIndex+i].subject != subject && trackIndex+i < trackList.length-1) {
+                                while(trackList[trackIndex+i].subject != subject) {
+                                    if (trackIndex+i < trackList.length-1) {
+                                        trackIndex++;
+                                        slideIndex++;
+                                    } else {
+                                        break;
+                                    };
+                                };
+                                if(trackIndex+i == article && trackIndex+i < trackList.length-1) {
+                                    trackIndex++;
+                                    slideIndex++;
+                                    while(trackList[trackIndex+i].subject != subject) {
+                                        if (trackIndex+i < trackList.length-1) {
+                                            trackIndex++;
+                                            slideIndex++;
+                                        } else {
+                                            break;
+                                        };
+                                    };
+                                };
+                                if (trackIndex+i != article && trackList[trackIndex+i].subject == subject && trackIndex+i < trackList.length) {
+                                    cards[i].setAttribute("id", trackIndex+i);
+                                    cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                    cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                    cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                    cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                    cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                                };
+                            } else if (trackIndex+i != article && trackList[trackIndex+i].subject == subject && trackIndex+i < trackList.length) {
+                                cards[i].setAttribute("id", trackIndex+i);
+                                cards[i].children[0].setAttribute("src", trackList[trackIndex+i].image)
+                                cards[i].children[0].children[0].setAttribute("src", "static/"+trackList[trackIndex+i].image);
+                                cards[i].children[0].setAttribute("alt", trackList[trackIndex+i].title)
+                                cards[i].children[1].innerHTML = trackList[trackIndex+i].title;
+                                cards[i].children[2].innerHTML = trackList[trackIndex+i].description;
+                            };
+                            if (trackIndex+i == trackList.length-1 && trackList[trackIndex+i].subject != subject) {
+                                break;
+                            };
+                        };
+                        if (slideIndex > 0) {
+                            trackIndex = trackIndex-slideIndex;
+                            slideIndex = 0;
+                        };
+                    };
+                };
+            };
+        </script>
+        <script>
+            async function main() {
+                const response = await fetch("static/json/articlesDB.json");
+                trackList = await response.json();
+                createArticle();
+                createArticles();
+            };
+            main();
+        </script>
+        <script>
+            function article_storage(id) {
+                localStorage.setItem("article_id", id);
+                window.location.href = "article";
+            };
+        </script>
+        {% include "footer.html" %}
+    </body>
+</html>

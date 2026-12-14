@@ -1,0 +1,103 @@
+/* CONTACTS DESKTOP */
+.contacts {
+    display: grid;
+    grid-template-columns: 33% 33% 33%;
+    width: 100%;
+    background-color: rgb(254,254,254);
+    color: rgb(26,26,26);
+    padding: 30px;
+    padding-bottom: 0px;
+    margin-top: 50px;
+    margin-bottom: 100px;
+}
+.contacts div {
+    padding: 20px;
+}
+.contacts img {
+    padding-bottom: 50px;
+    width: 100%;
+    object-fit: cover;
+}
+.contacts li {
+    list-style-type: none;
+}
+.contact_submenu h1 {
+    font-size: 28px;
+    border-bottom: 1px solid rgb(26,26,26);
+    margin-left: 30px;
+    color: rgb(2,33,105);
+    text-align: left;
+    margin-left: 0;
+}
+.contact_submenu a {
+    text-decoration: none;
+    color: rgb(2,33,105);
+    font-size: 22px;
+    margin-top: 20px;
+}
+.contact_submenu i {
+    font-style: normal;
+}
+.contact_submenu ul {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: 1;
+    gap: 10px;
+    padding-top: 15px;
+}
+.contact_submenu div:nth-child(1) {
+    text-align: left;
+}
+#image_closer {
+    text-align: right;
+}
+#image_closer button {
+    background-color: white;
+    color: black;
+}
+.map iframe{
+    aspect-ratio: 1/1;
+    width: 100%;
+
+}
+/* CONTACT MOBILE */
+@media (max-width: 550px) {
+    .contacts {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        padding: 50px;
+        padding-bottom: 0px;
+        margin-top: 50px;
+        margin-bottom: 100px;
+    }
+    .contacts img {
+        padding-bottom: 50px;
+    }
+    .contact a {
+        font-size: 22px;
+        margin-top: 20px;
+    }
+    .contacts div:nth-child(1)>ul {
+        display: grid;
+        gap: 15px;
+        padding-top: 15px;
+        padding-left: 0;
+    }
+    .contact_title {
+        font-size: 28px;
+        margin-left: 30px;
+    }
+    #image_closer {
+        text-align: right;
+    }
+    #image_closer button {
+        background-color: white;
+        color: black;
+    }
+    .map iframe{
+        aspect-ratio: 1/1;
+        width: 100%;
+
+    }
+}

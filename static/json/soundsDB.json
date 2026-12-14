@@ -1,0 +1,83 @@
+[
+    {
+      "id": 0,
+      "image": "image/incubo.jpg",
+      "title": "Incubo",
+      "author": "Giovanni Benda",
+      "description": "Composizione acusmatica",
+      "path": "audio/incubo.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 1,
+      "image": "image/bad_queen.jpg",
+      "title": "Bad queen",
+      "author": "Giovanni Benda",
+      "description": "Composizione pop",
+      "path": "audio/bad_queen.mp3",
+      "genre": "pop"
+    },
+    {
+      "id": 2,
+      "image": "image/levante.jpg",
+      "title": "Levante",
+      "author": "Giovanni Benda",
+      "description": "Composizione classica",
+      "path": "audio/levante.mp3",
+      "genre": "classic"
+    },
+    {
+      "id": 3,
+      "image": "image/aliens.jpg",
+      "title": "Aliens",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/aliens.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 4,
+      "image": "image/energie.jpg",
+      "title": "Energie",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/energie.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 5,
+      "image": "image/dna.jpg",
+      "title": "DNA",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/dna.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 6,
+      "image": "image/elettrofrenia.jpg",
+      "title": "Elettrofrenia",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/elettrofrenia.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 7,
+      "image": "image/alterego.jpg",
+      "title": "Alter ego",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/alter_ego.mp3",
+      "genre": "electronic"
+    },
+    {
+      "id": 8,
+      "image": "image/kobra_cover.jpg",
+      "title": "Kobra",
+      "author": "Giovanni Benda",
+      "description": "Composizione elettronica",
+      "path": "audio/kobra.mp3",
+      "genre": "electronic"
+    }
+]

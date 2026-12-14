@@ -1,0 +1,373 @@
+/* VIDEO PLAYER DESKTOP*/
+.videoplayer_card {
+    position: relative;
+    width: 100%;
+    height: auto;
+    align-items: center;
+    background-color: rgb(200,200,200);
+}
+.video_player {
+    position: relative;
+    display: grid;
+    background-color: rgb(0,0,0);
+    max-height: 500px;
+}
+.video_container {
+    text-align: center;
+}
+.video_container video {
+    height: 450px;
+    z-index: 0;
+}
+.video_functions {
+    position: absolute;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 20px 30px 70px 50px;
+    height: auto;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    padding-bottom: 10px;
+    bottom: 0px;
+    z-index: 1;
+    width: 100%;
+    visibility: hidden;
+    color: rgb(254,254,254);
+}
+.video_player:hover .video_functions {
+    transition-duration: 0.5s ease;
+    visibility: visible;
+}
+.video_timeline {
+    display: flex;
+    width: 100%;
+    margin-bottom: -25px;
+    accent-color: orange;
+    cursor: pointer;
+}
+.video_card_info {
+    display: grid;
+    gap: 5px;
+    background-color: rgb(26,26,26);
+    color: rgb(255,255,255);
+    padding-left: 20px;
+    padding-top: 10px;
+    margin-bottom: 50px;
+    padding-bottom: 5px;
+}
+.video_card_info h1 {
+    font-size: 1.4em;
+    font-weight: 600;
+}
+.video_card_info h2 {
+    font-size: 1.1em;
+}
+.video_card_info p {
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-right: 10px;
+    font-size: 0.9em;
+    background-color: rgb(52,52,52);
+    color: rgb(255,255,255);
+    width: 200px;
+    border-radius: 30px;
+}
+.videos_slider {
+    height: 250px;
+    display: grid;
+    grid-template-columns: 15% 70% 15%;
+    background-color: rgb(254,254,254);
+    margin-bottom: 50px;
+    align-items: center;
+    text-align: center;
+}
+.videos_slider>div>i {
+    color: rgb(26,26,26);
+    font-size: 2em;
+    border: 1px solid rgb(26,26,26);
+    border-radius: 10px;
+    padding-bottom: 3px;
+}
+.videos_slider>div>i:hover {
+    cursor: pointer;
+    background: rgba(230,230,240, 0.5);
+    transition: 0.3s ease;
+}
+.videos_slider div>div>a:nth-child(3) {
+    text-align: left;
+}
+.volume_slider {
+    position: absolute;
+    content-visibility: none;
+    accent-color: ivory;
+    left: 30px;
+    bottom: 22px;
+    cursor: pointer;
+    z-index: 10;
+}
+.volume_slider input {
+    cursor: pointer;
+}
+.volume_slider.active {
+    content-visibility: visible;
+    accent-color: orange;
+    background-color: rgba(26,26,26,0.8);
+}
+.video_articles {
+    display: grid;
+    grid-template-columns: repeat(4, 20%);
+    gap: 6.67%;
+    align-items: start;
+    padding: 50px;
+}
+.video_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    text-decoration: none;
+}
+.video_card:hover {
+    cursor: pointer;
+}
+.video_card a:nth-child(1) {
+    position: relative;
+    display: block;
+    aspect-ratio: 16/9;
+    width: 100%;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 0;
+}
+.video_card a:nth-child(1) img {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(100%);
+    transition: 0.3s ease;
+    z-index: 1;
+}
+.video_card:hover a:nth-child(2) {
+    text-decoration: underline;
+    color: rgb(199,81,31);
+    transition: 0.3s ease;
+}
+.video_card a {
+    text-decoration: none;
+}
+.video_card a:nth-child(1) img {
+    z-index: 0;
+    filter: brightness(100%);
+    transition: 0.3s ease;
+}
+.video_card a:nth-child(1) i {
+    position: absolute;
+    text-align: left;
+    width: 100%;
+    opacity: 0;
+    z-index: 20;
+    color: rgba(255,255,255,1);
+    transition: 0.3s ease;
+    font-size: 3.5em;;
+}
+.video_card:hover a:nth-child(1) img{
+    opacity: 1;
+    filter: brightness(50%);
+    transition: 0.3s ease;
+}
+.video_card:hover a:nth-child(1) i{
+    opacity: 1;
+    transition: 0.3s ease;
+}
+.video_card a:nth-child(2) {
+    font-weight: 550;
+    color: rgb(31,146,148);
+    text-align: left;
+}
+.video_card a:nth-child(2):hover {
+    text-align: left;
+    text-decoration: underline;
+    color: rgb(199,81,31);
+}
+.video_card a:nth-child(3) {
+    color: rgb(2,33,105);
+    font-size: 1em;
+}
+.bi-play-btn {
+    position: absolute;
+    left: 5px;
+    bottom: 10px;
+    color: white;
+    font-size: 3em;
+}
+@media (min-width: 551px) {
+    .video_articles {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .video_card {
+        width: 100%;
+    }
+    .video_card a:nth-child(1) img {
+        object-fit: cover;
+    }
+    .video_card a:nth-child(2) {
+        margin-top: 10px;
+    }
+    .bi-play-btn {
+        left: 5px;
+        bottom: -10px;
+        font-size: 3em;
+    }
+}
+/* VIDEO PLAYER MOBILE*/
+@media (max-width: 550px) {
+    .videoplayer_card {
+        position: relative;
+        width: 100%;
+        height: 500px;
+        align-items: center;
+        background-color: rgb(200,200,200);
+    }
+    .video_player {
+        display: grid;
+        height: auto;
+    }
+    .video_container {
+        text-align: center;
+    }
+    .video_container video {
+        height: 300px;
+        width: 100%;
+        z-index: 0;
+    }
+    .video_functions {
+        display: none;
+        position: absolute;
+        text-align: center;
+        margin-bottom: 60px;
+        padding-left: 10px;
+        padding-right: 10px;
+        z-index: 1;
+        width: 100%;
+        align-items: center;
+    }
+    .video_player:hover .video_functions {
+        transition-duration: 0.5s ease;
+        display: block;
+    }
+    .video_settings_container {
+        grid-template-rows: 50px;
+        align-items: center;
+    }
+    .volume_slider {
+        position: absolute;
+        content-visibility: none;
+        accent-color: ivory;
+        left: 0px;
+        bottom: 30px;
+        cursor: pointer;
+    }
+    .video_speed_container {
+        padding-top: 15px;
+    }
+    .previousnext_track {
+        justify-content: left;
+    }
+    .video_playback {
+        scale: 0.9;
+        margin-right: -20px;
+    }
+    .video_articles {
+        display: grid;
+        grid-template-columns: repeat(2, 50%);
+        grid-template-rows: 50% 50%;
+        gap: 30px;
+        height: 400px;
+        margin-bottom: 20px;
+    }
+    .video_card_info {
+        display: grid;
+        gap: 5px;
+        background-color: rgb(26,26,26);
+        color: rgb(255,255,255);
+        padding-left: 20px;
+        margin-bottom: 0px;
+        padding-bottom: 5px;
+    }
+    .video_card_info h1 {
+        font-size: 1.4em;
+        font-weight: 600;
+    }
+    .video_card_info h2 {
+        font-size: 1.1em;
+    }
+    .video_card_info p {
+        padding-left: 10px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+        padding-right: 10px;
+        font-size: 0.9em;
+        background-color: rgb(52,52,52);
+        color: rgb(255,255,255);
+        width: 200px;
+        border-radius: 30px;
+    }
+    .videos_slider {
+        height: 620px;
+        grid-template-columns: 100%;
+        margin-top: 50px;
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+    .videos_slider>div>i {
+        color: rgb(26,26,26);
+        font-size: 2em;
+        border: 1px solid rgb(26,26,26);
+        border-radius: 10px;
+        padding-bottom: 3px;
+    }
+    .video_card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 150px;
+    }
+    .video_card a:nth-child(1) {
+        aspect-ratio: 16/9
+    }
+    .video_card a:nth-child(1) i {
+        text-align: left;
+        font-size: 3.5em;
+    }
+    .video_card a:nth-child(1) img {
+        object-fit: cover;
+    }
+    .video_card a:nth-child(2) {
+        margin-top: 10px;
+    }
+    .video_card a:nth-child(3) {
+        font-size: 1em;
+    }
+    .bi-play-btn {
+        left: 5px;
+        bottom: -10px;
+        font-size: 3em;
+    }
+    .timeline {
+        margin-bottom: 10px;
+    }
+    .time {
+        margin-bottom: 20px;
+    }
+    #speed {
+        margin-left: 30px;
+    }
+}

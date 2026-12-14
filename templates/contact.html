@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/contact.css")}}">
+    </head>
+    <body>
+        <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script src="{{ url_for("static", filename="js/menu_mobile.js")}}"></script>
+        <div id="page_title" class="page_title">
+            <a href="{{ref}}" class="sub_menu">
+                <h1>{{title}}</h1>
+            </a>
+        </div>
+        <div class="contacts">
+            <div id="contact_submenu" class="contact_submenu">
+                <h1 class="contact_title">Giovanni Benda</h1>
+                <ul>
+                    <li><a href="https://github.com/me50/giovannibenda"><i class="bi bi-github"> Github</i></a></li>
+                    <li><a href="https://www.linkedin.com/in/giovannilodovicobenda/"><i class="bi bi-linkedin"> Linkedin</i></a></li>
+                    <li><a href="mailto:giovanni.lodovico.benda@gmail.com"><i class="bi bi-envelope-fill"> E-mail</i></a></li>
+                </ul>
+            </div>
+            <div>
+                <img src="static/image/profile.jpg" class="contact_image">
+            </div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d550080.3762825998!2d9.265763418933691!3d45.69928169852247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47815111bc62ae73%3A0xd32fcb8f0be5a4d1!2sBergamo%20BG!5e0!3m2!1sit!2sit!4v1733597647773!5m2!1sit!2sit" style="border:0;" allowfullscreen="no" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        {% include "footer.html" %}
+    </body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/home.css")}}">
+    </head>
+    <body>
+        <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script src="{{ url_for("static", filename="js/menu_mobile.js")}}"></script>
+        <div id="page_title" class="page_title">
+            <a href="{{ref}}" class="sub_menu">
+                <h1>{{title}}</h1>
+            </a>
+        </div>
+        <div class="carousel_container">
+          <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4" aria-label="Slide 5"></button>
+              </div>
+              <div id="carousel-inner" class="carousel-inner"></div>
+              <button class="carousel-control-prev carousel_icons" style="width: fit-content; left: 1%; margin-bottom: 0%; z-index: 3;" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              </button>
+              <button class="carousel-control-next carousel_icons" style="width: fit-content; right: 1%; margin-bottom: 0%; z-index: 3;" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+        </div>
+          <div>
+            <h1 class="paragraph_title">Carriera</h1>
+          </div>
+          <div id ="career" class="career"></div>
+          <div>
+            <h1 class="paragraph_title">Produzione</h1>
+          </div>
+          <div id ="sounds_list" class="sounds_list"></div>
+          <div id ="presentation" class="presentation"></div>
+          <div>
+            <h1 class="paragraph_title">Galleria</h1>
+          </div>
+          <div id ="videos_list" class="videos_list"></div>
+          <script>
+            let trackListArticles = [];
+            let trackListCareer = [];
+            let trackListSounds = [];
+            let trackListVideos = [];
+            let trackListImages = [];
+            function createCarouselCards() {
+              for (i = trackListArticles.length-1; i > trackListArticles.length-6; i--) {
+                let carouselCard = document.createElement("div");
+                if (i == trackListArticles.length-1) {
+                  carouselCard.setAttribute("class", "carousel-item active");
+                } else if (i != trackListArticles.length-1) {
+                  carouselCard.setAttribute("class", "carousel-item");
+                };
+                carouselCard.setAttribute("data-bs-interval", "3000");
+                let carouselCardLink = document.createElement("a");
+                carouselCardLink.setAttribute("id", trackListArticles[i].id);
+                carouselCardLink.setAttribute("class", "links");
+                carouselCardLink.setAttribute("href", "article");
+                carouselCard.appendChild(carouselCardLink);
+                let carouselCardImg = document.createElement("img");
+                carouselCardImg.setAttribute("src", `static/${trackListArticles[i].cover}`);
+                carouselCardImg.setAttribute("class", "d-block w-100");
+                carouselCardImg.setAttribute("alt", "...");
+                carouselCardLink.appendChild(carouselCardImg);
+                let carouselCardDescription = document.createElement("div");
+                carouselCardDescription.setAttribute("class", "carousel-description");
+                carouselCardLink.appendChild(carouselCardDescription);
+                let carouselCardTitle = document.createElement("h5");
+                carouselCardTitle.innerHTML = trackListArticles[i].title;
+                carouselCardDescription.appendChild(carouselCardTitle);
+                let carouselCardParagraph = document.createElement("p");
+                carouselCardParagraph.innerHTML = trackListArticles[i].subtitle;
+                carouselCardDescription.appendChild(carouselCardParagraph);
+                let carouselCardButton = document.createElement("button");
+                carouselCardButton.setAttribute("class", "buttons");
+                carouselCardButton.setAttribute("id", trackListArticles[i].id);
+                carouselCardButton.innerHTML = "VAI ALLA PAGINA";
+                carouselCardDescription.appendChild(carouselCardButton);
+                document.getElementById("carousel-inner").appendChild(carouselCard);
+              }
+            };
+            function createCareer() {
+              for (i = 0; i < 3; i++) {
+                if (i == 0) {
+                  let career_list_card_container = document.createElement("div");
+                  let career_list_card_container_1 = document.createElement("div");
+                  let career_list_card_container_2 = document.createElement("div");
+                  let career_list_card_1 = document.createElement("a");
+                  career_list_card_1.setAttribute("href", "biography");
+                  let career_list_card_3 = document.createElement("a");
+                  career_list_card_3.setAttribute("href", "biography");
+                  let career_list_card_4 = document.createElement("a");
+                  career_list_card_4.setAttribute("href", "biography");
+                  career_list_counter = trackListCareer.length - 1;
+                  let career_list_description = document.createElement("p");
+                  career_list_description.innerHTML = trackListCareer[i].description;
+                  let career_list_button = document.createElement("h5");
+                  career_list_button.innerHTML = "LEGGI LA BIOGRAFIA";
+                  let career_list_image = document.createElement("img");
+                  career_list_image.setAttribute("src", `static/${trackListCareer[i].image}`);
+                  career_list_card_1.appendChild(career_list_image);
+                  career_list_card_3.appendChild(career_list_description);
+                  career_list_card_4.appendChild(career_list_button);
+                  career_list_card_container_1.appendChild(career_list_card_1);
+                  career_list_card_container_2.appendChild(career_list_card_3);
+                  career_list_card_container_2.appendChild(career_list_card_4);
+                  career_list_card_container.appendChild(career_list_card_container_1);
+                  career_list_card_container.appendChild(career_list_card_container_2);
+                  document.getElementById("career").appendChild(career_list_card_container);
+                } else if (i == 1) {
+                  let career_list_card_container = document.createElement("div");
+                  let career_list_card_container_1 = document.createElement("div");
+                  let career_list_card_container_2 = document.createElement("div");
+                  let career_list_card = document.createElement("div");
+                  let career_list_card_2 = document.createElement("a");
+                  career_list_card_2.setAttribute("href", "cv");
+                  let career_list_card_3 = document.createElement("a");
+                  career_list_card_3.setAttribute("href", "cv");
+                  let career_list_card_4 = document.createElement("a");
+                  career_list_card_4.setAttribute("href", "cv");
+                  career_list_counter = trackListCareer.length - 1;
+                  let career_list_image = document.createElement("img");
+                  career_list_image.setAttribute("src", `static/${trackListCareer[i].image}`);
+                  career_list_card_2.appendChild(career_list_image);
+                  let career_list_description = document.createElement("p");
+                  career_list_description.innerHTML = trackListCareer[i].description;
+                  let career_list_button = document.createElement("h5");
+                  career_list_button.innerHTML = "LEGGI IL CURRICULUM";
+                  career_list_card_2.appendChild(career_list_image);
+                  career_list_card_3.appendChild(career_list_description);
+                  career_list_card_4.appendChild(career_list_button);
+                  career_list_card_container_1.appendChild(career_list_card_2);
+                  career_list_card_container_2.appendChild(career_list_card_3);
+                  career_list_card_container_2.appendChild(career_list_card_4);
+                  career_list_card_container.appendChild(career_list_card_container_1);
+                  career_list_card_container.appendChild(career_list_card_container_2);
+                  document.getElementById("career").appendChild(career_list_card_container);
+                } else if (i == 2) {
+                  let career_list_card_container = document.createElement("div");
+                  let career_list_card_container_1 = document.createElement("div");
+                  let career_list_card_container_2 = document.createElement("div");
+                  let career_list_card_1 = document.createElement("a");
+                  career_list_card_1.setAttribute("href", "contact");
+                  let career_list_card_3 = document.createElement("a");
+                  career_list_card_3.setAttribute("href", "contact");
+                  let career_list_card_4 = document.createElement("a");
+                  career_list_card_4.setAttribute("href", "contact");
+                  career_list_counter = trackListCareer.length - 1;
+                  let career_list_description = document.createElement("p");
+                  career_list_description.innerHTML = trackListCareer[i].description;
+                  let career_list_button = document.createElement("h5");
+                  career_list_button.innerHTML = "VAI AI CONTATTI";
+                  let career_list_image = document.createElement("img");
+                  career_list_image.setAttribute("src", `static/${trackListCareer[i].image}`);
+                  career_list_card_1.appendChild(career_list_image);
+                  career_list_card_3.appendChild(career_list_description);
+                  career_list_card_4.appendChild(career_list_button);
+                  career_list_card_container_1.appendChild(career_list_card_1);
+                  career_list_card_container_2.appendChild(career_list_card_3);
+                  career_list_card_container_2.appendChild(career_list_card_4);
+                  career_list_card_container.appendChild(career_list_card_container_1);
+                  career_list_card_container.appendChild(career_list_card_container_2);
+                  document.getElementById("career").appendChild(career_list_card_container);
+                };
+              };
+            };
+            function createSounds() {
+              let sounds_list_card = document.createElement("a");
+              sounds_list_card.setAttribute("href", "sounds");
+              let sounds_list_card_1 = document.createElement("div");
+              let sounds_list_card_2 = document.createElement("div");
+              sounds_list_counter = trackListSounds.length;
+              let sounds_list_title = document.createElement("h5");
+              sounds_list_title.innerHTML = "SUONI";
+              let sounds_list_p = document.createElement("p");
+              sounds_list_p.innerHTML = "Le produzioni sonore spazianti in ambito elettroacustico, classico e pop";
+              let sounds_list_button = document.createElement("button");
+              sounds_list_button.innerHTML = "ASCOLTA I SUONI";
+              sounds_list_card_1.appendChild(sounds_list_title);
+              sounds_list_card_1.appendChild(sounds_list_p);
+              sounds_list_card_1.appendChild(sounds_list_button);
+              for (i = 0; i < 2; i++) {
+                sounds_list_counter = sounds_list_counter - 1;
+                let sounds_list_image = document.createElement("img");
+                sounds_list_image.setAttribute("src", `static/${trackListSounds[i].image}`);
+                sounds_list_card_2.appendChild(sounds_list_image);
+              };
+              sounds_list_card.appendChild(sounds_list_card_1);
+              sounds_list_card.appendChild(sounds_list_card_2);
+              document.getElementById("sounds_list").appendChild(sounds_list_card);
+            };
+            function createArticles() {
+              let articles_list_card = document.createElement("a");
+              articles_list_card.setAttribute("href", "articles");
+              articles_list_counter = trackListArticles.length;
+              for (i = 0; i < 4; i++) {
+                if (i == 2) {
+                  let articles_list_title = document.createElement("h5");
+                  articles_list_title.innerHTML = "RICERCHE";
+                  let articles_list_description = document.createElement("div");
+                  let articles_list_p = document.createElement("div");
+                  articles_list_p.innerHTML = "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
+                  let articles_list_button = document.createElement("button");
+                  articles_list_button.innerHTML = "GUARDA LE RICERCHE";
+                  articles_list_description.appendChild(articles_list_title);
+                  articles_list_description.appendChild(articles_list_p);
+                  articles_list_description.appendChild(articles_list_button);
+                  articles_list_card.appendChild(articles_list_description);
+                  document.getElementById("presentation").appendChild(articles_list_card);
+                } else {
+                  articles_list_counter = articles_list_counter - 1;
+                  let articles_list_image = document.createElement("img");
+                  articles_list_image.setAttribute("src", `static/${trackListArticles[i].image}`);
+                  articles_list_card.appendChild(articles_list_image);
+                };
+              };
+            };
+            function createImages() {
+              let images_list_card = document.createElement("a");
+              images_list_card.setAttribute("href", "images");
+              images_list_counter = trackListImages.length;
+              for (i = 0; i < 4; i++) {
+                if (i == 3) {
+                  let images_list_description = document.createElement("div");
+                  let images_list_title = document.createElement("h5");
+                  images_list_title.innerHTML = "IMMAGINI";
+                  let images_list_p = document.createElement("div");
+                  images_list_p.innerHTML = "Le immagini delle locandine e degli eventi sul palco.";
+                  let images_list_button = document.createElement("button");
+                  images_list_button.innerHTML = "GUARDA LE IMMAGINI";
+                  images_list_description.appendChild(images_list_title);
+                  images_list_description.appendChild(images_list_p);
+                  images_list_description.appendChild(images_list_button);
+                  images_list_card.appendChild(images_list_description);
+                } else {
+                  images_list_counter = images_list_counter - 1;
+                  let images_list_image = document.createElement("img");
+                  images_list_image.setAttribute("src", `static/${trackListImages[i].image}`);
+                  images_list_card.appendChild(images_list_image);
+                  };
+              };
+              document.getElementById("presentation").appendChild(images_list_card);
+            };
+            function createVideos() {
+              let videos_list_card = document.createElement("a");
+              videos_list_card.setAttribute("href", "videos");
+              let videos_list_card_1 = document.createElement("div");
+              let videos_list_card_2 = document.createElement("div");
+              videos_list_counter = trackListVideos.length;
+              for (i = 0; i < 2; i++) {
+                videos_list_counter = videos_list_counter - 1;
+                let videos_list_image = document.createElement("img");
+                videos_list_image.setAttribute("src", `static/${trackListVideos[i].image}`);
+                videos_list_card_1.appendChild(videos_list_image);
+              };
+              let videos_list_title = document.createElement("h5");
+              videos_list_title.innerHTML = "VIDEO";
+              let videos_list_p = document.createElement("p");
+              videos_list_p.innerHTML = "Le realizzazioni audiovisive in ambito commerciale e sperimentale";
+              let videos_list_button = document.createElement("button");
+              videos_list_button.innerHTML = "GUARDA I VIDEO";
+              videos_list_card_2.appendChild(videos_list_title);
+              videos_list_card_2.appendChild(videos_list_p);
+              videos_list_card_2.appendChild(videos_list_button);
+              videos_list_card.appendChild(videos_list_card_1);
+              videos_list_card.appendChild(videos_list_card_2);
+              document.getElementById("videos_list").appendChild(videos_list_card);
+            };
+          </script>
+          <script>
+            async function main() {
+                const response_1 = await fetch("static/json/articlesDB.json");
+                const response_2 = await fetch("static/json/careerDB.json");
+                const response_3 = await fetch("static/json/soundsDB.json");
+                const response_4 = await fetch("static/json/videosDB.json");
+                const response_5 = await fetch("static/json/imagesDB.json");
+                trackListArticles = await response_1.json();
+                trackListCareer = await response_2.json();
+                trackListSounds = await response_3.json();
+                trackListVideos = await response_4.json();
+                trackListImages = await response_5.json();
+                createCarouselCards();
+                createCareer();
+                createSounds();
+                createImages();
+                createArticles();
+                createVideos();
+            };
+            main();
+          </script>
+          <script>
+            document.addEventListener("click", function(e) {
+              if (e.target.classList.contains("buttons")) {
+                article_storage(e.target.id);
+              }
+            });
+            document.addEventListener("click", function(e) {
+              if (e.target.closest(".links")) {
+                e.preventDefault();
+                article_storage(e.target.closest(".links").id);
+              }
+            })
+            function article_storage(id) {
+                localStorage.setItem("article_id", id);
+                window.location.href = "article";
+            };
+          </script>
+          {% include "footer.html" %}
+    </body>
+</html>

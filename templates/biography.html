@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/biography.css")}}">
+    </head>
+    <body>
+        <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script src="{{ url_for("static", filename="js/menu_mobile.js")}}"></script>
+        <div id="page_title" class="page_title">
+            <a href="{{ref}}" class="sub_menu">
+                <h1>{{title}}</h1>
+            </a>
+        </div>
+        <div id="page_presentation" class="page_presentation">
+            {% include "submenu.html" %}
+            <div class="biography">
+                <table>
+                    <tr>
+                        <td id="biography">
+                            Giovanni Benda ha studiato al Conservatorio di Milano ottenendo un B.A. in Musica Elettronica nel 2017 e un M.A. nel 2021.<br>
+                            Conosce le tecnologie per lo sviluppo web front-end quali <a href="https://html.spec.whatwg.org/">HTML</a>, <a href="https://www.w3.org/TR/CSS/">CSS</a>, <a href="https://developer.mozilla.org/it/docs/Web/JavaScript">Javascript</a>, <a href="https://getbootstrap.com/">Bootstrap</a>, mentre per il back-end si avvale di <a href="https://nodejs.org/en">Node.JS</a> e <a href="https://flask.palletsprojects.com/en/stable/">Flask</a> interfacciandosi ai database tramite <a href="https://www.mysql.com/">MySQL</a> e <a href="https://www.mongodb.com/">MongoDB.</a><br>
+                            Utilizza la programmazione in <a href="https://www.open-std.org/jtc1/sc22/wg14/">C</a> e <a href="https://www.python.org/">Python</a> per lo sviluppo di prototipi e vari applicativi avvalendosi di sensori a infrarossi, microcontrollori <a href="https://www.arduino.cc/">(Arduino)</a> e microcomputer <a href="https://www.raspberrypi.com/">(Raspberry)</a>.<br>
+                            Esperto di tecniche e tecnologie sonore, in ambito di programmazione informatica musicale adopera <a href="https://cycling74.com/">Max</a>, <a href="https://puredata.info/">Pure Data</a>, <a href="https://derivative.ca/">Touchdesigner</a>, <a href="https://processing.org/">Processing</a>, <a href="https://csound.com/">Csound</a>, <a href="https://supercollider.github.io/">Supercollider</a> e <a href="https://juce.com/">Juce</a>.<br>
+                            Per la post produzione visuale e sonora, impiega <a href="https://www.adobe.com/it/products/photoshop.html">Photoshop</a>, <a href="https://www.adobe.com/it/products/premiere.html">Premiere</a> e <a href="https://www.apple.com/it/logic-pro/">Logic</a>.<br>
+                            Reflex e mirrorless, unitamente a dispositivi quali microfoni dinamici, microfoni a condensatore, radiomicrofoni, preamplificatori, schede audio, processori audio, sintetizzatori modulari e monitor da studio, completano il bagaglio di conoscenze nell'ambito hardware.<br>
+                            <a href="https://www.apple.com/it/macos/macos-sequoia/">MacOS</a>, <a href="https://www.microsoft.com/it-it/windows?r=1">Windows</a> e <a href="https://www.linux.it/">Linux</a> sono i sistemi operativi conosciuti e attualmente utilizzati.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th text="Titoli">Titoli</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            Diploma Accademico di II° livello in Musica Elettronica, 2021<br>
+                            Conservatorio G. Verdi di Milano
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Diploma Accademico di I° livello in Musica Elettronica, 2017<br>
+                            Conservatorio G. Verdi di Milano
+                        </td>
+                    </tr>
+                    <tr>
+                        <th text="Interessi">Interessi</th>
+                    </tr>
+                    <tr>
+                        <td>Computer Science</td>
+                    </tr>
+                    <tr>
+                        <td>Computer Music</td>
+                    </tr>
+                    <tr>
+                        <td>Gamification</td>
+                    </tr>
+                    <tr>
+                        <td>Prototipazione</td>
+                    </tr>
+                    <tr>
+                        <td>Psicologia</td>
+                    </tr>
+                    <tr>
+                        <td>Antropologia</td>
+                    </tr>
+                    <tr>
+                        <td>Pedagogia</td>
+                    </tr>
+                    <tr>
+                        <td>Didattica</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        {% include "footer.html" %}
+    </body>
+</html>

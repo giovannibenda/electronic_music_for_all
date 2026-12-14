@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        {% include "head.html" %}
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/general.css")}}">
+        <link rel="stylesheet" href="{{ url_for("static", filename="css/cv.css")}}">
+    </head>
+    <body>
+         <div class="header">
+            {% include "header.html" %}
+            <div class="menu_icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <script src="{{ url_for("static", filename="js/menu_mobile.js")}}"></script>
+        <div id="page_title" class="page_title page_title_cv">
+            <a href="{{ref}}" class="sub_menu">
+                <h1>{{title}}</h1>
+            </a>
+            <ul class="submenu_cv">
+                <li class="ambiti"><div>Ambiti</div>
+                    <ul id ="menu4"class ="menu4">
+                        <li><a href="#informaticaweb">Informatica web</a></li>
+                        <li><a href="#informaticamusicale">Informatica musicale</a></li>
+                        <li><a href="#composizionemusicale">Composizione musicale</a></li>
+                        <li><a href="#composizionevisuale">Composizione visuale</a></li>
+                        <li><a href="#tecnologiadelsuono">Tecnologia del suono</a></li>
+                        <li><a href="#fotografia">Fotografia</a></li>
+                        <li><a href="#didattica">Didattica</a></li>
+                        <li><a href="#formazione">Formazione</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <script>
+            const menu_icon = document.querySelector(".menu_icon");
+            const menu_icon_closed = document.querySelector(".menu");
+            menu_icon.addEventListener("click", () => {
+                menu_icon.classList.toggle("active");
+                menu_icon_closed.classList.toggle("active");
+            });
+            const submenu_cv = document.querySelector(".submenu_cv");
+            const submenu_icon = document.querySelector(".ambiti");
+            const submenu_subcategory = document.querySelector(".menu4")
+            submenu_cv.addEventListener("click", () => {
+                submenu_icon.classList.toggle("active");
+                submenu_subcategory.classList.toggle("active");
+            })
+            submenu_cv.addEventListener("mouseover", () => {
+                submenu_icon.classList.add("active");
+                submenu_subcategory.classList.add("active");
+            });
+            submenu_cv.addEventListener("mouseout", () => {
+                submenu_icon.classList.remove("active");
+                submenu_subcategory.classList.remove("active");
+            });
+        </script>
+        <div id="cv_presentation" class="cv_presentation">
+            {% include "submenu.html" %}
+            <div class="cv">
+                <table>
+                    <tr>
+                        <th>Periodo</th>
+                        <th>Descrizione lavoro</th>
+                    </tr>
+                    <tr id="informaticaweb">
+                        <td class="job_period">2021<br>2024</td>
+                        <td class="job_description">
+                            <p>Informatica web</p>
+                            2023: Sviluppo in HTML, CSS e Bootstrap di un sito web statico musicale (Bergamo - BG)<br><br>
+                            2024: Sviluppo in HTML, CSS, Javascript, Bootstrap e Flask di applicazione web per profilo personale (Bergamo - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="informaticamusicale">
+                        <td class="job_period">2016<br>2024</td>
+                        <td class="job_description">
+                            <p>Informatica musicale</p>
+                            2016: Sviluppo in MAX di applicazione per la realizzazione del chroma key in tempo reale (Milano - MI)<br><br>
+                            2016: Sviluppo in Processing di applicazione multimodale interattiva con installazione visuale presso il Teatro Rosetum (Milano – MI)<br><br>
+                            2017: Sviluppo in MAX di applicazione multimodale interattiva con l'utilizzo del Kinect per il processamento di audio e video in tempo reale (Milano-MI)<br><br>
+                            2017: Sviluppo in Processing di applicazione macOS e Android per la composizione audiovisiva "Variation 2" (Milano - MI)<br><br>
+                            2019: Motion Tracking in Processing e Cinema 4D tramite Kinect per lo sviluppo di video in 3D (Milano - MI)<br><br>
+                            2019: Sviluppo in Python di applicazione multimodale interattiva con color tracking e processamento audio in tempo reale (Milano - MI)<br><br>
+                            2020: Sviluppo in Csound di applicazione musicale con interfaccia grafica standalone e VST per macOS e Windows (Bergamo - BG)<br><br>
+                            2020: Sviluppo in MAX di applicazione per l'elaborazione video e il processamento musicale (Bergamo - BG)<br><br>
+                            2020: Sviluppo in Pure Data di progetto per il live electronics (Bergamo - BG)<br><br>
+                            2020: Sviluppo in Pure Data di mapping per Korg NanoKONTROLL2 e Novation Launchpad Mini MK2 (Bergamo - BG)<br><br>
+                            2021: Sviluppo in Python di applicazione pedagogica per Android (Bergamo - BG)<br><br>
+                            2021: Sviluppo in MAX di applicazione per il live electronics sul violino (Bergamo - BG)<br><br>
+                            2021: Sviluppo in Juce di applicazione musicale per macOS (Bergamo - BG)<br><br>
+                            2024: Sviluppo in C di un prototipo ludico con audio e luci basate su temi natalizi (Bergamo - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="composizionemusicale">
+                        <td class="job_period">2014<br>2024</td>
+                        <td class="job_description">
+                            <p>Composizione musicale</p>
+                            2013: Composizione in Logic di album pop “Happy Birthday! Tanti auguri!” (Bergamo - BG)<br><br>
+                            2014: Composizione in Logic di brano elettroacustico "Baby Sax in the Black Hole" (Milano - BG)<br><br>
+                            2015: Composizione in Logic di brano elettroacustico "Kobra" - (Bergamo - BG)<br><br>
+                            2015: Composizione in Logic brano musicale pop “Feminization” (Milano – MI, Bergamo - BG)<br><br>
+                            2015: Arrangiamento in Logic di brano musicale pop "Oh, Holy Night" (San Pellegrino - BG)<br><br>
+                            2016: Composizione in Logic di musica per cortometraggio “Recidivo” (Bergamo - BG)<br><br>
+                            2017: Composizione in Logic di sonorizzazione (Bergamo – BG)<br><br>
+                            2017: Composizione in Logic di audiodramma "Remembering" (Bergamo – BG)<br><br>
+                            2018: Composizione in Logic di libreria "Sound escapes" (Bergamo - BG)<br><br>
+                            2018: Composizione in Logic di libreria musicale per effetti speciali sonori "SFX" (Bergamo – BG)<br><br>
+                            2019: Composizione in Logic di musica elettroacustica "Elettrofrenia" (Bergamo - BG)<br><br>
+                            2020: Composizione in Logic di musica pop "Slovenian Bad Queen" per festival musicale (Bergamo - BG)<br><br>
+                            2020: Composizione in Logic di musica elettroacustica "Sacrifice" (Bergamo - BG)<br><br>
+                            2022: Composizione in Logic di album ambient "Lights" (Bergamo - BG)<br><br>
+                            2023: Arrangiamento in Logic di musica pop (Bergamo - BG)<br><br>
+                            2023: Composizione in Logic di musica acusmatica "The Interpretetion of Sound" (Bergamo - BG)<br><br>
+                            2024: Composizione in Logic di musica acusmatica "Incubo" (Bergamo - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="composizionevisuale">
+                        <td class="job_period">2015<br>2024</td>
+                        <td class="job_description">
+                            <p>Composizione visuale</p>
+                            2015: Montaggio in Premiere di video per concerto tenuto al Teatro Sociale (Busto Arsizio - VA)<br><br>
+                            2015: Montaggio in Premiere di video per brano musicale “Feminization” (Milano – MI, Bergamo - BG)<br><br>
+                            2015: Montaggio in Premiere di video per brano jazz "Back it up" (Treviolo - BG)<br><br>
+                            2015: Montaggio in Premiere di video per brano musicale "Oh, Holy Night" (San Pellegrino - BG)<br><br>
+                            2016: Montaggio in Premiere di video per brano musicale "Stai con me" (Tavernola - BG)<br><br>
+                            2016: Montaggio in Premiere di video per cortometraggio “Recidivo” (Bergamo - BG)<br><br>
+                            2017: Montaggio in Premiere di video promozionali per eventi sportivi (Bergamo - BG)<br><br>
+                            2018: Composizione in Photoshop di locandine per eventi (Paratico - BS)<br><br>
+                            2018: Montaggio in Premiere di video per monologo "Il profumo dei tigli" (Bergamo - BG)<br><br>
+                            2019: Montaggio in Premiere di video in grafica 3D "The show must go on" (Milano-MI)<br><br>
+                            2022: Montaggio in Premiere di video per monologo (Bergamo - BG)<br><br>
+                            2023: Montaggio in Premiere di video per brano musicale (Bergamo - BG)<br><br>
+                            2023: Composizione in TouchDesigner di video in 3D "Scherzo" (Bergamo - BG)<br><br>
+                            2024: Montaggio in Premiere di video pubblicitario (Bergamo - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="didattica">
+                        <td class="job_period">2016<br>2024</td>
+                        <td class="job_description">
+                            <p>Didattica</p>
+                            2016: Insegnante di tecnica vocale (Bergamo - BG)<br><br>
+                            2017: Insegnante di tecnica vocale (Bergamo - BG)<br><br>
+                            2017: Insegnante di tecnologie del suono (Bergamo - BG)<br><br>
+                            2023: Creazione di schede tecniche in Photoshop per sintetizzatori analogici semimodulari (Bergamo - BG)<br><br>
+                            2024: Creazione di schede tecniche in Photoshop per sintetizzatori analogici e digitali modulari (Bergamo - BG)<br><br>
+                            2024: Creazione di patches per sintetizzatore digitale (Bergamo - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="tecnologiadelsuono">
+                        <td class="job_period">2012<br>2019</td>
+                        <td class="job_description">
+                            <p>Tecnologia del suono</p>
+                            2012: Registrazione/mix/mastering di concerto pop "Concerto di fine anno scolastico al Lazzaretto" (Bergamo - BG)<br><br>
+                            2012: Registrazione/mix/mastering di concerto rock (Paratico - BS)<br><br>
+                            2012: Registrazione/mix/mastering di concerto pop (Cizzago - BS)<br><br>
+                            2012: Registrazione/mix/mastering di concerto rock (Palazzolo sull'Oglio - BS)<br><br>
+                            2013: Registrazione/mix/mastering di album pop “Happy Birthday! Tanti auguri!” (Bergamo - BG)<br><br>
+                            2013: Registrazione/mix/mastering di musica pop in studio (Villafranca di Verona - VR)<br><br>
+                            2013: Registrazione/mix/mastering di concerto pop (Soave - VR)<br><br>
+                            2013: Registrazione/mix/mastering di musica pop (Villafranca di Verona - VR)<br><br>
+                            2013: Vocalist e regia del suono per concerto pop (Ponteranica - BG)<br><br>
+                            2013: Registrazione/mix/mastering di cantante jazz (Bergamo - BG)<br><br>
+                            2013: Vocalist e regia del suono per concerto pop (Bergamo - BG)<br><br>
+                            2014: Vocalist e regia del suono per concerto pop (Bergamo - BG)<br><br>
+                            2014: Registrazione/mix/mastering di coro per musica pop (Bergamo - BG)<br><br>
+                            2014: Registrazione/mix/mastering di coro per musica Sacra (Vertova - BG)<br><br>
+                            2014: Registrazione/mix/mastering di brano pop (Bergamo - BG)<br><br>
+                            2014: Registrazione/mix/mastering di cantante pop (Bergamo - BG)<br><br>
+                            2014: Registrazione/mix/mastering di sassofonista al Conservatorio G. Verdi (Milano - MI)<br><br>
+                            2014: Vocalist e regia del suono per concrto pop (Nese - BG)<br><br>
+                            2014: Regia del suono presso il Cineteatro di Boccaleone (Bergamo - BG)<br><br>
+                            2014: Vocalist e regia del suono per concerto pop (Bergamo - BG)<br><br>
+                            2015: Registrazione/mix/mastering per concerto di musica classica al Teatro Sociale (Busto Arsizio - VA)<br><br>
+                            2015: Registrazione/mix/mastering per musica pop (Bergamo - BG)<br><br>
+                            2015: Registrazione/mix/mastering per brano pop “Feminization” (Milano – MI, Bergamo - BG)<br><br>
+                            2015: Registrazione/mix/mastering di concerto rock (Curno - BG)<br><br>
+                            2015: Registrazione/mix/mastering di sassofonista per musica contemporanea (Bergamo - BG)<br><br>
+                            2015: Registrazione/mix/mastering per brano di musica jazz (Treviolo - BG)<br><br>
+                            2015: Vocalist e live electronics per la sonorizzazione del film “Aurora” - Sala Comunale (Ameno - NO)<br><br>
+                            2015: Registrazione/mix/mastering per brano pop "Oh, Holy Night" (San Pellegrino - BG)<br><br>
+                            2016: Registrazione per musica jazz (Albino - BG)<br><br>
+                            2016: Registrazione/mix/mastering di concerto per pianoforte - Conservatorio G. Verdi (Milano - MI)<br><br>
+                            2016: Registrazione/mix/mastering per brano pop "Stai con me" (Tavernola - BG)<br><br>
+                            2016: Registrazione/mix/mastering di pianoforte per musica pop (Bergamo - BG)<br><br>
+                            2016: Registrazione/mix/mastering per cortometraggio “Recidivo” (Bergamo - BG)<br><br>
+                            2017: Registrazione/mix/mastering di voce per musica pop (Bergamo – BG)<br><br>
+                            2017: Fonico per matrimonio (Arese – MI)<br><br>
+                            2017: Registrazione/mix/mastering di audiodramma (Bergamo – BG)<br><br>
+                            2018: Registrazione/mix/mastering per monologo "Il profumo dei tigli" (Bergamo - BG)<br><br>
+                            2019: Fonico da palco per concerto (Lallio - BG)<br><br>
+                        </td>
+                    </tr>
+                    <tr id="fotografia">
+                        <td class="job_period">2014<br>2019</td>
+                        <td class="job_description">
+                            <p>Fotografia</p>
+                            2014: Reportage di concerto – Club Haus 80’s (Milano – MI)<br><br>
+                            2014: Reportage di concerto – Old Pub (Palazzolo sull’Oglio - BS)<br><br>
+                            2014: Reportage di concerto – Filandone di Martinengo (Martinengo - BG)<br><br>
+                            2015: Reportage di concerto di Capodanno – Teatro Sociale (Busto Arsizio - VA)<br><br>
+                            2015: Reportage di spettacolo teatrale “Kaspar, il bravo soldato” – Teatro nuova Alba (Suisio - BG)<br><br>
+                            2015: Reportage di concerto – Twentyseven (Curno - BG)<br><br>
+                            2015: Reportage di spettacolo teatrale “The Beauty and the Beast in dance” – Arena (Brembate - BG)<br><br>
+                            2015: Reportage di concerto lirico “Dedica alle madri” - Auditorium San Fedele (Palazzolo sull’Oglio - BS)<br><br>
+                            2015: Reportage di concerto – Druso Circus (Bergamo - BG)<br><br>
+                            2015: Direzione della fotografia per videoclip musicale “Back it up” (Treviolo - BG)<br><br>
+                            2015: Reportage di musical “Romeo & Giulietta” – Nuovo Giglio Cinema Teatro (Inzago - MI)<br><br>
+                            2015: Reportage di concerto lirico “Recital Donizettiano” – Maite (Bergamo - BG)<br><br>
+                            2015: Reportage di concerto jazz e musical “I’ve got rhythm, dal musical al jazz” – Conservatorio di musica Luca Marenzio (Brescia - BS)<br><br>
+                            2015: Direzione della fotografia per videoclip musicale “Aspettando l’Aurora, la scalata” - (Bergamo – BG, Brescia - BS)<br><br>
+                            2016: Paesaggistica e Architettura – (Assisi - PG)<br><br>
+                            2016: Reportage per matrimonio – (Trescore Balneario - BG)<br><br>
+                            2016: Reportage per musical “Ballando sull’isola che non c’è” – Arena (Brembate - BG)<br><br>
+                            2016: Paesaggistica e architettura con pubblicazione su Vogue Italia – (Asiago / Barenthal / Gallio - VI)<br><br>
+                            2016: Ritratti e direzione della fotografia per videoclip “Stai con me” - (Tavernola Bergamasca - BG)<br><br>
+                            2016: Ritratti in studio per attore – (Bergamo - BG)<br><br>
+                            2016: Ritratti in esterna per pianista – (Bergamo – BG, Milano - MI) 2016: Foto sportive per Ballerino/Atleta – (Curno - BG)<br><br>
+                            2016: Ritratti per ballerino – (Curno - BG)<br><br>
+                            2016: Paesaggistica con pubblicazione su Vogue Italia – (Molveno - TN, Riva del Garda - TN, Colli San Fermo - BG, Predore - BG, Bergamo - BG, Gavirate – VA)<br><br>
+                            2016: Ritratti in interna per stilista (Milano – MI)<br><br>
+                            2016: Direzione della fotografia per concerto di musica classica - Teatro Rosetum (Milano – MI)<br><br>
+                            2017: Ritratti in studio per portfolio cantante (Milano - MI)<br><br>
+                            2017: Ritratti in studio per portfolio ballerina con pubblicazione su Vogue Italia (Bergamo - BG)<br><br>
+                            2017: Reportage per musical “Diventerò un eroe” – Arena (Brembate – BG)<br><br>
+                            2017: Realizzazione catalogo still life (Brescia - BS)<br><br>
+                            2017: Reportage e riprese audiovisive per matrimonio (Cisano Bergamasco – BG)<br><br>
+                            2017: Reportage di Laurea (Bergamo, BG)<br><br>
+                            2018: Realizzazione portfolio fotografico (Bergamo – BG)<br><br>
+                            2018: Ritratti per catalogo moda – Fiera Milano (Milano – MI)<br><br>
+                            2018: Reportage e riprese audiovisive per Laurea (Dalmine - BG)<br><br>
+                            2018: Reportage di Laurea (Bergamo - BG)<br><br>
+                            2018: Reportage per musical “Be Brave” – Arena (Brembate - BG)<br><br>
+                            2018: Direzione della fotografia per cortometraggio “Il profumo dei tigli” (Bergamo – BG)<br><br>
+                            2019: Reportage fotografico e riprese audiovisive per concerto di musica (Lallio - BG)<br><br>
+                            2019: Documentario audiovisivo (Morbegno - SO)<br><br>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2009<br>2011</td>
+                        <td class="job_description">
+                            <p>Studio di Architettura</p>
+                            2009: Praticantato biennale
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2008<br>2009</td>
+                        <td class="job_description">
+                            <p>Consulenza immobiliare</p>
+                            2008: Ricerca di mercato e gestione portafoglio clienti per agenzia immobiliare del gruppo "Tecnocasa" (Bergamo - BG)<br><br>
+                            2009: Ricerca di mercato per agenzia immobiliare del gruppo "Gabetti" (Bergamo - BG)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 30px;"></td>
+                        <td style="padding-top: 30px;"></td>
+                    </tr>
+                    <tr id="formazione">
+                        <th>Periodo</th>
+                        <th>Formazione</th>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2023<br>2023</td>
+                        <td class="job_description">
+                            <p>Udemy</p>
+                            Certificato di completamento: Maestro Node.js - Sviluppa applicazioni fullstack
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2018<br>2021</td>
+                        <td class="job_description">
+                            <p>Conservatorio di Milano “G.Verdi”</p>
+                            Diploma accademico di II° livello in Musica Elettronica (Laurea magistrale)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2013<br>2017</td>
+                        <td class="job_description">
+                            <p>Conservatorio di Milano “G.Verdi”</p>
+                            Diploma accademico di I° livello in Musica Elettronica (Laurea)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2010<br>2012</td>
+                        <td class="job_description">
+                            <p>Politecnico di Milano</p>
+                            Ingegneria per l'ambiente e il territorio - esami superati: Chimica, Economia
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="job_period">2003<br>2008</td>
+                        <td class="job_description">
+                            <p>Istituto Tecnico Statale “G. Quarenghi”</p>
+                            Diploma di Geometra
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        {% include "footer.html" %}
+    </body>
+</html>

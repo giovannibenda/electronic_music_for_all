@@ -1,0 +1,20 @@
+[
+    {
+      "id": 0,
+      "image": "image/show_must_go_on.jpg",
+      "title": "The show must go on",
+      "author": "Giovanni Benda",
+      "description": "Elaborazione della composizione audiovisiva integrata 'Alter ego' su tema dei Queen",
+      "path": "audiovisual/show_must_go_on.mp4",
+      "genre": "commercial"
+    },
+    {
+      "id": 1,
+      "image": "image/live_electronics.jpg",
+      "title": "Live electronics",
+      "author": "Giovanni Benda",
+      "description": "Progetto eseguito durante il concerto della laptop orchestra",
+      "path": "audiovisual/live_electronics.mp4",
+      "genre": "experimental"
+    }
+]
